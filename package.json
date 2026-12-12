@@ -1,9 +1,19 @@
 {
   "name": "road-to-osaka",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Road to Osaka – marathon training hub. The static site is on GitHub Pages; api/coach.js runs on Vercel.",
+  "description": "Road to Osaka – marathon training hub. Express (Node.js) web server with Firebase and an AI coach, deployed on Vercel.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js",
+    "seed": "node --env-file=.env scripts/seed.js"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
   "dependencies": {
-    "jose": "^5.9.6"
+    "express": "^4.21.2",
+    "firebase-admin": "^12.7.0"
   }
 }

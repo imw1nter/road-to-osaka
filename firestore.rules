@@ -30,6 +30,12 @@ service cloud.firestore {
         && s.updatedAt is number;
     }
 
+    // Home page announcement and tips: anyone can read; only the Express server (admin SDK) writes
+    match /content/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
     // Goal, paces, weekly structure, edited sessions and imported plan
     match /users/{userId}/profile/{docId} {
       allow read: if isOwner(userId);
