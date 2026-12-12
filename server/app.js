@@ -11,7 +11,7 @@
 import express from "express";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { adminAuth, db } from "./firebase.js";
+import { adminAuth, db, firebaseError } from "./firebase.js";
 import { ensureSeeded, resetTestData, ACCOUNT_DOMAIN, DEFAULT_CONTENT } from "./seed.js";
 import { coachHandler } from "./coach.js";
 
@@ -49,6 +49,22 @@ app.use("/api", (req, res, next) => {
   next();
 });
 
+// Server status – also explains setup problems (e.g. a missing or broken service account)
+app.get("/api/health", (req, res) => {
+  res.status(firebaseError ? 500 : 200).json({
+    ok: !firebaseError,
+    problem: firebaseError || undefined,
+    geminiKey: Boolean(process.env.GEMINI_API_KEY),
+    time: new Date().toISOString(),
+  });
+});
+
+// Every other API route needs Firebase
+app.use("/api", (req, res, next) => {
+  if (firebaseError) return res.status(500).json({ error: "Server setup problem: " + firebaseError });
+  next();
+});
+
 // Default data (test/admin accounts, sample runs, home content) is created on the first request
 app.use("/api", async (req, res, next) => {
   await ensureSeeded();
@@ -77,10 +93,6 @@ function requireAdmin(req, res, next) {
 const safe = (fn) => (req, res, next) => fn(req, res, next).catch(next);
 
 // ---------- Public routes ----------
-
-app.get("/api/health", (req, res) => {
-  res.json({ ok: true, time: new Date().toISOString() });
-});
 
 app.get("/api/content", safe(async (req, res) => {
   const doc = await db.collection("content").doc("home").get();
