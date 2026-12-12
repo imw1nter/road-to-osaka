@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Road to Osaka</title>
+  <link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">Road to <span>Osaka</span></a>
+      <nav>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="log.html">Run Log</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="coach.html">AI Coach</a></li>
+          <li><a href="race.html">Race Info</a></li>
+          <li id="admin-link" hidden><a href="admin.html">Admin</a></li>
+        </ul>
+        <button id="auth-btn" class="auth-btn" type="button" hidden>Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="page-title">Admin</h1>
+      <p class="page-subtitle">Accounts, site statistics and home page content. Data comes from the Express server (<code>/api/admin/…</code>).</p>
+
+      <div id="admin-locked" class="card">
+        <p class="placeholder">Administrators only. Sign in with the <b>admin</b> account (top right).</p>
+      </div>
+
+      <div id="admin-area" hidden>
+        <section class="grid grid-3">
+          <div class="card"><p class="stat-label">Accounts</p><p class="stat-value" id="stat-users">–</p></div>
+          <div class="card"><p class="stat-label">Runs logged</p><p class="stat-value" id="stat-runs">–</p></div>
+          <div class="card"><p class="stat-label">Total distance</p><p class="stat-value" id="stat-km">–</p></div>
+        </section>
+
+        <section class="card" style="margin-top:16px">
+          <div class="list-header">
+            <h2>Accounts</h2>
+            <button type="button" class="btn btn-outline" id="reload-users">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Sign-in</th><th>Runs</th><th>Distance</th><th>Last run</th><th>Joined</th></tr></thead>
+              <tbody id="user-list"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="grid grid-2" style="margin-top:16px">
+          <div class="card">
+            <h2>Home page content</h2>
+            <form id="content-form" class="form-grid">
+              <div class="full">
+                <label for="content-announcement">Announcement</label>
+                <textarea id="content-announcement" rows="2" maxlength="300"></textarea>
+              </div>
+              <div class="full">
+                <label for="content-tips">Training tips (one per line – a random one is shown)</label>
+                <textarea id="content-tips" rows="6"></textarea>
+              </div>
+              <div class="full form-actions" style="align-items:center">
+                <button type="submit" class="btn">Save content</button>
+                <span class="stat-label" id="content-status"></span>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Test account</h2>
+            <p class="stat-label">The <b>test</b> account comes with 3 weeks of sample runs and a default plan. Reset it after a demo to put the sample data back.</p>
+            <div class="form-actions" style="margin-top:12px;align-items:center">
+              <button type="button" class="btn btn-outline" id="reset-test">Reset test data</button>
+              <span class="stat-label" id="reset-status"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span id="year"></span> Road to Osaka &middot; Web Programming Project &middot; Afiq
+    </div>
+  </footer>
+
+  <script src="js/runs.js?v=9"></script>
+  <script src="js/settings.js?v=9"></script>
+  <script src="js/main.js?v=12"></script>
+  <script src="js/admin.js?v=1"></script>
+  <script type="module" src="js/firebase.js?v=12"></script>
+</body>
+</html>

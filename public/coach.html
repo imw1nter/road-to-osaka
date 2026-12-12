@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Coach | Road to Osaka</title>
+  <link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">Road to <span>Osaka</span></a>
+      <nav>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="log.html">Run Log</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="plan.html">Plan</a></li>
+          <li><a href="coach.html">AI Coach</a></li>
+          <li><a href="race.html">Race Info</a></li>
+          <li id="admin-link" hidden><a href="admin.html">Admin</a></li>
+        </ul>
+        <button id="auth-btn" class="auth-btn" type="button" hidden>Sign in</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <h1 class="page-title">AI Coach</h1>
+      <p class="page-subtitle">A weekly review of your training and answers to your questions, written by AI from your runs and plan.</p>
+
+      <p id="coach-signin" class="signin-note">Sign in (top right) to use the AI coach. Your runs and plan are sent securely so the coach can give personal advice.</p>
+
+      <section class="grid grid-2">
+        <div class="card">
+          <h2>Weekly review</h2>
+          <div id="review-text" class="coach-text">
+            <p class="stat-label">No review yet. Click the button to get feedback on this week's training.</p>
+          </div>
+          <div class="form-actions" style="margin-top:14px;align-items:center">
+            <button class="btn" id="review-btn" type="button">Get my review</button>
+            <span id="review-meta" class="stat-label"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Ask the coach</h2>
+          <div id="chat" class="chat"></div>
+          <div class="quick-questions">
+            <button type="button" class="chip" data-question="Am I on track for my goal time?">Am I on track for my goal?</button>
+            <button type="button" class="chip" data-question="My legs feel tired. Should I still do my long run?">Tired legs – long run?</button>
+            <button type="button" class="chip" data-question="What should I eat and drink during my long runs?">Fuelling on long runs</button>
+          </div>
+          <form id="ask-form" class="form-grid">
+            <div class="full">
+              <label for="coach-question" class="sr-only">Your question</label>
+              <textarea id="coach-question" rows="2" maxlength="300" placeholder="Ask anything about your training…"></textarea>
+            </div>
+            <div class="full"><button type="submit" class="btn" id="ask-btn">Ask</button></div>
+          </form>
+        </div>
+      </section>
+
+      <p class="stat-label" style="margin-top:14px">AI feedback is general guidance only, not medical advice. If something hurts, rest and see a doctor or physiotherapist.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span id="year"></span> Road to Osaka &middot; Web Programming Project &middot; Afiq
+    </div>
+  </footer>
+
+  <script src="js/runs.js?v=9"></script>
+  <script src="js/settings.js?v=9"></script>
+  <script src="js/main.js?v=12"></script>
+  <script src="js/training-plan.js?v=9"></script>
+  <script src="js/coach.js?v=12"></script>
+  <script type="module" src="js/firebase.js?v=12"></script>
+</body>
+</html>
