@@ -76,4 +76,4 @@ firestore.rules       Firestore security rules
 - [x] Week 4 – Firebase login and cloud sync
 - [x] Week 5 – AI coach, training plan, customizable plan, race info
 - [x] Express server – default accounts, admin page, server content
-- [ ] Week 6 – Testing, polish, final report
+- [x] Week 6 – Testing, polish, final report
